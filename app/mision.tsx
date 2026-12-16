@@ -3,7 +3,9 @@ import { View, Text, StyleSheet, Pressable, Platform, LayoutChangeEvent, Gesture
 import { router } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { colors, NOMBRE } from '../constants/config';
+import { colors } from '../constants/config';
+import Nave from '../components/Nave';
+import { useHangar } from '../context/Hangar';
 
 // Paradas del viaje: al pasar cada puntaje se "desbloquea" ese destino
 const PARADAS = [
@@ -31,6 +33,7 @@ function paradaDe(pts: number) {
 
 export default function Mision() {
   const insets = useSafeAreaInsets();
+  const { astronauta, nave } = useHangar();
   const [, setFrame] = useState(0);
   const [estado, setEstado] = useState<Estado>('menu');
   const [record, setRecord] = useState(0);
@@ -202,9 +205,8 @@ export default function Mision() {
         ))}
 
         {estado !== 'menu' && h > 0 && (
-          <View pointerEvents="none" style={{ position: 'absolute', left: s.x - 26, top: h - 126, width: 52, alignItems: 'center' }}>
-            <Text style={{ fontSize: 40, transform: [{ rotate: '-45deg' }] }}>🚀</Text>
-            {estado === 'jugando' && <View style={{ width: 10, height: 18 * llamita, backgroundColor: '#FF9B3D', borderRadius: 6, marginTop: -6, opacity: 0.9 }} />}
+          <View pointerEvents="none" style={{ position: 'absolute', left: s.x - 22, top: h - 132, width: 44 }}>
+            <Nave config={nave} ancho={44} llama={estado === 'jugando' ? llamita : 0} />
           </View>
         )}
       </View>
@@ -228,9 +230,10 @@ export default function Mision() {
 
       {estado === 'menu' && (
         <View style={s2.panel} pointerEvents="box-none">
-          <Text style={{ fontSize: 70, transform: [{ rotate: '-45deg' }] }}>🚀</Text>
+          <Nave config={nave} ancho={70} llama={llamita} />
           <Text style={s2.titulo}>Misión a Marte</Text>
-          <Text style={s2.texto}>Comandante {NOMBRE}: esquiva los asteroides y llega lo más lejos posible del sistema solar.</Text>
+          <Text style={s2.texto}>{astronauta.nombre}: sube a la nave {nave.nombre}, esquiva los asteroides y llega lo más lejos posible del sistema solar.</Text>
+          <Pressable onPress={() => router.push('/hangar')}><Text style={[s2.ayuda, { color: colors.blue }]}>🛠️ Cambiar mi nave en el Hangar</Text></Pressable>
           <Text style={s2.ayuda}>{Platform.OS === 'web' ? '👆 Arrastra el dedo o usa las flechas ◀ ▶' : '👆 Arrastra el dedo para mover el cohete'}</Text>
           {record > 0 && <Text style={s2.ayuda}>🏆 Tu récord: {record} · llegaste a {PARADAS[paradaDe(record)].emoji} {PARADAS[paradaDe(record)].nombre}</Text>}
           <Pressable onPress={empezar} style={s2.boton}><Text style={s2.botonTxt}>¡Despegar! 🔥</Text></Pressable>

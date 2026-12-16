@@ -6,6 +6,8 @@ import { colors, NOMBRE, DE_PARTE_DE, MENSAJE } from '../../constants/config';
 import { PLANETAS } from '../../constants/planetas';
 import LunaHoy from '../../components/LunaHoy';
 import MensajeSecreto from '../../components/MensajeSecreto';
+import Astronauta from '../../components/Astronauta';
+import { useHangar } from '../../context/Hangar';
 
 function diasParaNavidad() {
   const hoy = new Date();
@@ -17,6 +19,7 @@ function diasParaNavidad() {
 
 const SECCIONES: { titulo: string; desc: string; emoji: string; ruta: Href; color: string }[] = [
   { titulo: 'Misión a Marte', desc: 'Juego: esquiva asteroides con tu cohete', emoji: '🚀', ruta: '/mision', color: '#FF7A45' },
+  { titulo: 'Hangar', desc: 'Diseña tu astronauta y tu nave', emoji: '🛠️', ruta: '/hangar', color: '#B68CFF' },
   { titulo: 'Sistema Solar', desc: 'Toca los planetas y descubre sus secretos', emoji: '🪐', ruta: '/planetas', color: '#7C5CFF' },
   { titulo: 'Mi peso y edad', desc: '¿Cuánto pesarías en Júpiter?', emoji: '⚖️', ruta: '/peso', color: '#3DDC97' },
   { titulo: 'Quiz espacial', desc: 'Gana medallas de astronauta', emoji: '🏆', ruta: '/quiz', color: '#FFC94D' },
@@ -30,11 +33,17 @@ export default function Inicio() {
   const hoy = new Date();
   const diaDelAnio = Math.floor((hoy.getTime() - new Date(hoy.getFullYear(), 0, 0).getTime()) / 86400000);
   const planetaDelDia = PLANETAS[diaDelAnio % PLANETAS.length];
+  const { astronauta, nave } = useHangar();
 
   return (
     <Pantalla>
-      <Text style={s.hola}>¡Hola, {NOMBRE}! 👋</Text>
-      <Text style={s.bienvenida}>Bienvenido a tu universo</Text>
+      <Pressable onPress={() => router.push('/hangar')} style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 18 }}>
+        <View style={{ flex: 1 }}>
+          <Text style={s.hola}>¡Hola, {NOMBRE}! 👋</Text>
+          <Text style={[s.bienvenida, { marginBottom: 0 }]}>{astronauta.nombre} · nave {nave.nombre}</Text>
+        </View>
+        <Astronauta config={astronauta} ancho={64} />
+      </Pressable>
 
       <Tarjeta style={{ borderColor: '#3B2E6B', backgroundColor: 'rgba(40,24,80,0.9)' }}>
         <Text style={s.navidadTitulo}>
@@ -49,7 +58,7 @@ export default function Inicio() {
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', marginHorizontal: -6 }}>
         {SECCIONES.map((sec) => (
           <View key={sec.titulo} style={{ width: `${100 / columnas}%`, paddingHorizontal: 6 }}>
-            <Pressable onPress={() => (sec.ruta === '/mision' ? router.push(sec.ruta) : router.navigate(sec.ruta))} style={({ pressed }) => [{ opacity: pressed ? 0.7 : 1 }]}>
+            <Pressable onPress={() => (sec.ruta === '/mision' || sec.ruta === '/hangar' ? router.push(sec.ruta) : router.navigate(sec.ruta))} style={({ pressed }) => [{ opacity: pressed ? 0.7 : 1 }]}>
               <Tarjeta style={{ flexDirection: 'row', alignItems: 'center', borderLeftWidth: 4, borderLeftColor: sec.color }}>
                 <Text style={{ fontSize: 38, marginRight: 14 }}>{sec.emoji}</Text>
                 <View style={{ flex: 1 }}>

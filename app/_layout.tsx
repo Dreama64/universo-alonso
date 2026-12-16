@@ -5,6 +5,7 @@ import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { colors, NOMBRE } from '../constants/config';
 import { Estrellas } from '../components/UI';
+import { HangarProvider } from '../context/Hangar';
 
 // En el computador la app se muestra como una columna centrada (igual que TurnoYa).
 function WebFrame({ children }: { children: React.ReactNode }) {
@@ -45,13 +46,16 @@ export default function RootLayout() {
 
   return (
     <SafeAreaProvider>
+      <HangarProvider>
       <StatusBar style="light" />
       <WebFrame>
         <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.bg } }}>
           <Stack.Screen name="(tabs)" />
           <Stack.Screen name="mision" options={{ animation: 'fade' }} />
+          <Stack.Screen name="hangar" />
         </Stack>
       </WebFrame>
+      </HangarProvider>
     </SafeAreaProvider>
   );
 }
