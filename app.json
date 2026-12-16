@@ -28,7 +28,12 @@
       "output": "static",
       "bundler": "metro"
     },
-    "plugins": ["expo-router"],
-    "scheme": "universoalonso"
+    "plugins": [
+      "expo-router"
+    ],
+    "scheme": "universoalonso",
+    "experiments": {
+      "baseUrl": "/universo-alonso"
+    }
   }
 }
