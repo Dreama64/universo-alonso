@@ -4,6 +4,8 @@ import Svg, { Circle, Ellipse, G, Defs, RadialGradient, Stop, Text as SvgText } 
 import { Pantalla, Titulo, Tarjeta } from '../../components/UI';
 import { colors, NOMBRE } from '../../constants/config';
 import { PLANETAS, Planeta } from '../../constants/planetas';
+import { useSonido } from '../../context/Sonido';
+
 
 const PLANETA_SECRETO: Planeta = {
   id: 'secreto', nombre: `Planeta ${NOMBRE}`, emoji: '⭐', color: '#FFC94D', tipo: 'Planeta secreto',
@@ -52,6 +54,8 @@ export default function Planetas() {
   const [corriendo, setCorriendo] = useState(true);
   const [sel, setSel] = useState<Planeta>(PLANETAS[2]);
   const t = useTiempo(corriendo);
+  const { sonar } = useSonido();
+  const elegir = (p: Planeta) => { setSel(p); sonar(p.id === 'secreto' ? 'regalo' : 'planeta'); };
 
   const contenedor = Math.min(width, 900) - (width > 700 ? 64 : 36);
   const tam = Math.min(contenedor, 560);
@@ -98,7 +102,7 @@ export default function Planetas() {
             const elegido = sel.id === p.id;
             const brillo = esSecreto ? 0.35 + 0.35 * Math.abs(Math.sin(t * 2)) : 1;
             return (
-              <G key={p.id} onPress={() => setSel(p)}>
+              <G key={p.id} onPress={() => elegir(p)}>
                 {/* zona invisible más grande para tocar fácil con el dedo */}
                 <Circle cx={x} cy={y} r={Math.max(rd + 10, 16)} fill="#000" opacity={0.01} />
                 {elegido && <Circle cx={x} cy={y} r={rd + 5} stroke="#fff" strokeWidth={1.5} fill="none" />}
@@ -116,13 +120,13 @@ export default function Planetas() {
         </Svg>
       </View>
 
-      <Pressable onPress={() => setCorriendo((v) => !v)} style={s.boton}>
+      <Pressable onPress={() => { setCorriendo((v) => !v); sonar('boton'); }} style={s.boton}>
         <Text style={s.botonTxt}>{corriendo ? '⏸  Pausar' : '▶️  Mover planetas'}</Text>
       </Pressable>
 
       <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginVertical: 14 }} contentContainerStyle={{ gap: 8 }}>
         {PLANETAS.map((p) => (
-          <Pressable key={p.id} onPress={() => setSel(p)} style={[s.chip, sel.id === p.id && { borderColor: p.color, backgroundColor: 'rgba(255,255,255,0.08)' }]}>
+          <Pressable key={p.id} onPress={() => elegir(p)} style={[s.chip, sel.id === p.id && { borderColor: p.color, backgroundColor: 'rgba(255,255,255,0.08)' }]}>
             <Text style={s.chipTxt}>{p.emoji} {p.nombre}</Text>
           </Pressable>
         ))}

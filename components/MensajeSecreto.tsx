@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { View, Text, StyleSheet, Pressable, Animated } from 'react-native';
 import { Tarjeta } from './UI';
+import { useSonido } from '../context/Sonido';
 import { colors, FECHA_SECRETO, MENSAJE_SECRETO, DE_PARTE_DE } from '../constants/config';
 
 function fechaDesbloqueo() {
@@ -21,6 +22,7 @@ export default function MensajeSecreto() {
   const [ahora, setAhora] = useState(Date.now());
   const [abierto, setAbierto] = useState(false);
   const [toques, setToques] = useState(0);
+  const { sonar } = useSonido();
   const sacudir = useRef(new Animated.Value(0)).current;
   const aparecer = useRef(new Animated.Value(0)).current;
 
@@ -36,11 +38,13 @@ export default function MensajeSecreto() {
   const tocarRegalo = () => {
     if (desbloqueado) {
       setAbierto(true);
+      sonar('regalo');
       Animated.spring(aparecer, { toValue: 1, useNativeDriver: true, friction: 6 }).start();
       return;
     }
     setToques((t) => t + 1);
     sacudir.setValue(0);
+    sonar('sacudir');
     Animated.sequence(
       [8, -8, 6, -6, 0].map((v) => Animated.timing(sacudir, { toValue: v, duration: 60, useNativeDriver: true })),
     ).start();

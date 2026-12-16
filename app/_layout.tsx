@@ -6,6 +6,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { colors, NOMBRE } from '../constants/config';
 import { Estrellas } from '../components/UI';
 import { HangarProvider } from '../context/Hangar';
+import { SonidoProvider } from '../context/Sonido';
 
 // En el computador la app se muestra como una columna centrada (igual que TurnoYa).
 function WebFrame({ children }: { children: React.ReactNode }) {
@@ -46,6 +47,7 @@ export default function RootLayout() {
 
   return (
     <SafeAreaProvider>
+      <SonidoProvider>
       <HangarProvider>
       <StatusBar style="light" />
       <WebFrame>
@@ -56,6 +58,7 @@ export default function RootLayout() {
         </Stack>
       </WebFrame>
       </HangarProvider>
+      </SonidoProvider>
     </SafeAreaProvider>
   );
 }

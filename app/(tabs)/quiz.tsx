@@ -4,6 +4,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Pantalla, Titulo, Tarjeta } from '../../components/UI';
 import { colors, NOMBRE } from '../../constants/config';
 import { PREGUNTAS, Pregunta } from '../../constants/quiz';
+import { useSonido } from '../../context/Sonido';
+
 
 const POR_RONDA = 10;
 const RECORD = 'quiz-record-v1';
@@ -41,10 +43,12 @@ export default function Quiz() {
     AsyncStorage.getItem(RECORD).then((v) => v && setRecord(parseInt(v) || 0)).catch(() => {});
   }, []);
 
-  const empezar = () => { setRonda(nuevaRonda()); setN(0); setElegida(null); setPuntos(0); };
+  const { sonar } = useSonido();
+  const empezar = () => { sonar('boton'); setRonda(nuevaRonda()); setN(0); setElegida(null); setPuntos(0); };
 
   const terminado = ronda && n >= ronda.length;
   useEffect(() => {
+    if (terminado) sonar(puntos >= 7 ? 'victoria' : 'parada');
     if (terminado && puntos > record) {
       setRecord(puntos);
       AsyncStorage.setItem(RECORD, String(puntos)).catch(() => {});
@@ -109,7 +113,7 @@ export default function Quiz() {
           <Pressable
             key={idx}
             disabled={respondida}
-            onPress={() => { setElegida(idx); if (correcta) setPuntos((v) => v + 1); }}
+            onPress={() => { setElegida(idx); if (correcta) setPuntos((v) => v + 1); sonar(correcta ? 'correcto' : 'incorrecto'); }}
             style={({ pressed }) => [s.opcion, estilo, pressed && { opacity: 0.7 }]}
           >
             <Text style={s.opcionTxt}>{p.opciones[idx]}</Text>
@@ -126,7 +130,7 @@ export default function Quiz() {
             </Text>
             <Text style={s.explicacion}>{p.explicacion}</Text>
           </Tarjeta>
-          <Pressable onPress={() => { setN((v) => v + 1); setElegida(null); }} style={[s.boton, { alignSelf: 'stretch', alignItems: 'center' }]}>
+          <Pressable onPress={() => { setN((v) => v + 1); setElegida(null); sonar('toque'); }} style={[s.boton, { alignSelf: 'stretch', alignItems: 'center' }]}>
             <Text style={s.botonTxt}>{n + 1 === ronda.length ? 'Ver resultado 🏁' : 'Siguiente ➜'}</Text>
           </Pressable>
         </>

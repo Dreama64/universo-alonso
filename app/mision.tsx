@@ -6,6 +6,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { colors } from '../constants/config';
 import Nave from '../components/Nave';
 import { useHangar } from '../context/Hangar';
+import { useSonido } from '../context/Sonido';
+import BotonesSonido from '../components/BotonesSonido';
 
 // Paradas del viaje: al pasar cada puntaje se "desbloquea" ese destino
 const PARADAS = [
@@ -34,6 +36,7 @@ function paradaDe(pts: number) {
 export default function Mision() {
   const insets = useSafeAreaInsets();
   const { astronauta, nave } = useHangar();
+  const { sonar } = useSonido();
   const [, setFrame] = useState(0);
   const [estado, setEstado] = useState<Estado>('menu');
   const [record, setRecord] = useState(0);
@@ -69,6 +72,7 @@ export default function Mision() {
 
   const terminar = useCallback(() => {
     const pts = Math.floor(g.current.pts);
+    sonar('choque');
     setEstado('fin');
     setRecord((r) => {
       if (pts > r) {
@@ -79,7 +83,7 @@ export default function Mision() {
       setNuevoRecord(false);
       return r;
     });
-  }, []);
+  }, [sonar]);
 
   // Bucle del juego
   useEffect(() => {
@@ -135,6 +139,7 @@ export default function Mision() {
           s.parada = p;
           s.aviso = `${PARADAS[p].emoji} ¡Llegaste a ${PARADAS[p].nombre}!`;
           s.avisoHasta = s.tiempo + 2.2;
+          sonar('parada');
         }
       }
 
@@ -144,7 +149,7 @@ export default function Mision() {
     };
     raf.current = requestAnimationFrame(paso);
     return () => { if (raf.current) cancelAnimationFrame(raf.current); };
-  }, [estado, terminar]);
+  }, [estado, terminar, sonar]);
 
   // Flechas del teclado en el computador
   useEffect(() => {
@@ -166,6 +171,7 @@ export default function Mision() {
     const s = g.current;
     s.asteroides = []; s.pts = 0; s.tiempo = 0; s.spawn = 1; s.parada = 0; s.aviso = ''; s.dir = 0;
     s.x = s.objetivoX = tam.current.w / 2;
+    sonar('despegue');
     setEstado('jugando');
   };
 
@@ -215,7 +221,7 @@ export default function Mision() {
       <View pointerEvents="box-none" style={{ position: 'absolute', top: insets.top + 8, left: 14, right: 14 }}>
         <View pointerEvents="box-none" style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
           <Pressable onPress={volver} style={s2.btnVolver}><Text style={{ color: colors.text, fontWeight: '800' }}>‹ Salir</Text></Pressable>
-          {estado === 'jugando' && <Text style={s2.puntos}>⭐ {pts}</Text>}
+          {estado === 'jugando' ? <Text style={s2.puntos}>⭐ {pts}</Text> : <BotonesSonido />}
         </View>
         {estado === 'jugando' && siguiente && (
           <View style={{ marginTop: 10 }}>

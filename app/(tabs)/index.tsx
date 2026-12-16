@@ -8,6 +8,8 @@ import LunaHoy from '../../components/LunaHoy';
 import MensajeSecreto from '../../components/MensajeSecreto';
 import Astronauta from '../../components/Astronauta';
 import { useHangar } from '../../context/Hangar';
+import { useSonido } from '../../context/Sonido';
+import BotonesSonido from '../../components/BotonesSonido';
 
 function diasParaNavidad() {
   const hoy = new Date();
@@ -34,6 +36,7 @@ export default function Inicio() {
   const diaDelAnio = Math.floor((hoy.getTime() - new Date(hoy.getFullYear(), 0, 0).getTime()) / 86400000);
   const planetaDelDia = PLANETAS[diaDelAnio % PLANETAS.length];
   const { astronauta, nave } = useHangar();
+  const { sonar } = useSonido();
 
   return (
     <Pantalla>
@@ -44,6 +47,10 @@ export default function Inicio() {
         </View>
         <Astronauta config={astronauta} ancho={64} />
       </Pressable>
+      <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: -6, marginBottom: 14 }}>
+        <Text style={{ color: colors.muted, fontSize: 13 }}>Sonidos y música espacial</Text>
+        <BotonesSonido />
+      </View>
 
       <Tarjeta style={{ borderColor: '#3B2E6B', backgroundColor: 'rgba(40,24,80,0.9)' }}>
         <Text style={s.navidadTitulo}>
@@ -58,7 +65,7 @@ export default function Inicio() {
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', marginHorizontal: -6 }}>
         {SECCIONES.map((sec) => (
           <View key={sec.titulo} style={{ width: `${100 / columnas}%`, paddingHorizontal: 6 }}>
-            <Pressable onPress={() => (sec.ruta === '/mision' || sec.ruta === '/hangar' ? router.push(sec.ruta) : router.navigate(sec.ruta))} style={({ pressed }) => [{ opacity: pressed ? 0.7 : 1 }]}>
+            <Pressable onPress={() => { sonar('boton'); sec.ruta === '/mision' || sec.ruta === '/hangar' ? router.push(sec.ruta) : router.navigate(sec.ruta); }} style={({ pressed }) => [{ opacity: pressed ? 0.7 : 1 }]}>
               <Tarjeta style={{ flexDirection: 'row', alignItems: 'center', borderLeftWidth: 4, borderLeftColor: sec.color }}>
                 <Text style={{ fontSize: 38, marginRight: 14 }}>{sec.emoji}</Text>
                 <View style={{ flex: 1 }}>

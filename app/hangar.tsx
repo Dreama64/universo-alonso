@@ -7,6 +7,7 @@ import Nave from '../components/Nave';
 import Astronauta from '../components/Astronauta';
 import { colors } from '../constants/config';
 import { useHangar, ConfigAstronauta, ConfigNave } from '../context/Hangar';
+import { useSonido } from '../context/Sonido';
 
 const COLORES_TRAJE = ['#F2F4FA', '#FF8A3D', '#4DB8FF', '#3DDC97', '#B68CFF', '#FF5C7A', '#FFD34D', '#3A4466'];
 const COLORES_VISOR = ['#FFB347', '#4DE3FF', '#7CFF8A', '#FF6FD8', '#C0C8E0', '#9B6BFF'];
@@ -16,20 +17,22 @@ const COLORES_LLAMA = ['#FF9B3D', '#4DB8FF', '#7CFF8A', '#FF4DD2', '#B68CFF'];
 const NOMBRES_NAVE = ['Halcón Austral', 'Cóndor Estelar', 'Cometa Veloz', 'Cruz del Sur I', 'Atacama X', 'Relámpago Cósmico', 'Pudú Galáctico', 'Andes-7'];
 
 function Colores({ lista, valor, onChange }: { lista: string[]; valor: string; onChange: (c: string) => void }) {
+  const { sonar } = useSonido();
   return (
     <View style={s.filaWrap}>
       {lista.map((c) => (
-        <Pressable key={c} onPress={() => onChange(c)} style={[s.color, { backgroundColor: c }, valor === c && s.colorActivo]} />
+        <Pressable key={c} onPress={() => { onChange(c); sonar('toque'); }} style={[s.color, { backgroundColor: c }, valor === c && s.colorActivo]} />
       ))}
     </View>
   );
 }
 
 function Opciones<T extends string>({ lista, valor, onChange }: { lista: [T, string][]; valor: T; onChange: (v: T) => void }) {
+  const { sonar } = useSonido();
   return (
     <View style={s.filaWrap}>
       {lista.map(([v, l]) => (
-        <Pressable key={v} onPress={() => onChange(v)} style={[s.chip, valor === v && s.chipActivo]}>
+        <Pressable key={v} onPress={() => { onChange(v); sonar('toque'); }} style={[s.chip, valor === v && s.chipActivo]}>
           <Text style={[s.chipTxt, valor === v && { color: '#fff' }]}>{l}</Text>
         </Pressable>
       ))}
@@ -52,6 +55,7 @@ export default function HangarPantalla() {
   const { width } = useWindowDimensions();
   const { astronauta, nave, setAstronauta, setNave } = useHangar();
   const [modo, setModo] = useState<'astronauta' | 'nave'>('astronauta');
+  const { sonar } = useSonido();
   const [quiz, setQuiz] = useState(0);
   const [mision, setMision] = useState(0);
   const ancho = width > 700;
@@ -89,7 +93,7 @@ export default function HangarPantalla() {
     <Tarjeta>
       <Label>Nombre de la nave</Label>
       <TextInput value={nave.nombre} onChangeText={(v) => setNave({ nombre: v })} maxLength={24} style={s.input} placeholderTextColor="#4A5580" placeholder="Nombre..." />
-      <Pressable onPress={() => setNave({ nombre: NOMBRES_NAVE.filter((n) => n !== nave.nombre)[Math.floor(Math.random() * (NOMBRES_NAVE.length - 1))] })}>
+      <Pressable onPress={() => { sonar('planeta'); setNave({ nombre: NOMBRES_NAVE.filter((n) => n !== nave.nombre)[Math.floor(Math.random() * (NOMBRES_NAVE.length - 1))] }); }}>
         <Text style={s.link}>🎲 Darme un nombre al azar</Text>
       </Pressable>
       <Label>Forma</Label>
@@ -113,7 +117,7 @@ export default function HangarPantalla() {
 
       <View style={s.selector}>
         {(['astronauta', 'nave'] as const).map((m) => (
-          <Pressable key={m} onPress={() => setModo(m)} style={[s.opcion, modo === m && s.opcionActiva]}>
+          <Pressable key={m} onPress={() => { setModo(m); sonar('boton'); }} style={[s.opcion, modo === m && s.opcionActiva]}>
             <Text style={[s.opcionTxt, modo === m && { color: '#fff' }]}>{m === 'astronauta' ? '🧑‍🚀 Astronauta' : '🚀 Nave'}</Text>
           </Pressable>
         ))}

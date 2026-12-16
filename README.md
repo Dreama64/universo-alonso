@@ -11,6 +11,9 @@ App de regalo de Navidad hecha con Expo (SDK 57 + expo-router). Funciona en Andr
 - **Quiz**: 10 preguntas al azar de 20, con medallas y récord.
 - **En vivo**: Estación Espacial en tiempo real (wheretheiss.at) y foto del día de la NASA (APOD).
 
+## Sonidos
+Todos los sonidos y la música están en `assets/sonidos` y se generan con `python3 scripts/generar_sonidos.py` (numpy + ffmpeg). Se prenden y apagan con los botones 🔊 y 🎵 del inicio y de la Misión a Marte.
+
 ## Personalizar
 Edita `constants/config.ts`: nombre, quién lo regala, mensaje, mensaje secreto y su fecha y la clave de la NASA
 (`DEMO_KEY` funciona con límite; una gratis en https://api.nasa.gov).

@@ -4,6 +4,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Pantalla, Titulo, Tarjeta } from '../../components/UI';
 import { colors } from '../../constants/config';
 import { PLANETAS, EXTRAS_PESO } from '../../constants/planetas';
+import { useSonido } from '../../context/Sonido';
+
 
 const GUARDADO = 'peso-edad-v1';
 
@@ -33,6 +35,7 @@ function Campo({ label, value, onChange, ancho = 1, placeholder }: { label: stri
 export default function Peso() {
   const { width } = useWindowDimensions();
   const columnas = width > 700 ? 3 : 2;
+  const { sonar } = useSonido();
   const [modo, setModo] = useState<'peso' | 'edad'>('peso');
   const [peso, setPeso] = useState('');
   const [dia, setDia] = useState('');
@@ -66,7 +69,7 @@ export default function Peso() {
 
       <View style={s.selector}>
         {(['peso', 'edad'] as const).map((m) => (
-          <Pressable key={m} onPress={() => setModo(m)} style={[s.opcion, modo === m && s.opcionActiva]}>
+          <Pressable key={m} onPress={() => { setModo(m); sonar('toque'); }} style={[s.opcion, modo === m && s.opcionActiva]}>
             <Text style={[s.opcionTxt, modo === m && { color: '#fff' }]}>{m === 'peso' ? '⚖️ Mi peso' : '🎂 Mi edad'}</Text>
           </Pressable>
         ))}
