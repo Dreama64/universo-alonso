@@ -4,6 +4,8 @@ import { router, Href } from 'expo-router';
 import { Pantalla, Tarjeta } from '../../components/UI';
 import { colors, NOMBRE, DE_PARTE_DE, MENSAJE } from '../../constants/config';
 import { PLANETAS } from '../../constants/planetas';
+import LunaHoy from '../../components/LunaHoy';
+import MensajeSecreto from '../../components/MensajeSecreto';
 
 function diasParaNavidad() {
   const hoy = new Date();
@@ -14,6 +16,7 @@ function diasParaNavidad() {
 }
 
 const SECCIONES: { titulo: string; desc: string; emoji: string; ruta: Href; color: string }[] = [
+  { titulo: 'Misión a Marte', desc: 'Juego: esquiva asteroides con tu cohete', emoji: '🚀', ruta: '/mision', color: '#FF7A45' },
   { titulo: 'Sistema Solar', desc: 'Toca los planetas y descubre sus secretos', emoji: '🪐', ruta: '/planetas', color: '#7C5CFF' },
   { titulo: 'Mi peso y edad', desc: '¿Cuánto pesarías en Júpiter?', emoji: '⚖️', ruta: '/peso', color: '#3DDC97' },
   { titulo: 'Quiz espacial', desc: 'Gana medallas de astronauta', emoji: '🏆', ruta: '/quiz', color: '#FFC94D' },
@@ -41,10 +44,12 @@ export default function Inicio() {
         <Text style={s.firma}>Con cariño, {DE_PARTE_DE} ❤️</Text>
       </Tarjeta>
 
+      <MensajeSecreto />
+
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', marginHorizontal: -6 }}>
         {SECCIONES.map((sec) => (
           <View key={sec.titulo} style={{ width: `${100 / columnas}%`, paddingHorizontal: 6 }}>
-            <Pressable onPress={() => router.navigate(sec.ruta)} style={({ pressed }) => [{ opacity: pressed ? 0.7 : 1 }]}>
+            <Pressable onPress={() => (sec.ruta === '/mision' ? router.push(sec.ruta) : router.navigate(sec.ruta))} style={({ pressed }) => [{ opacity: pressed ? 0.7 : 1 }]}>
               <Tarjeta style={{ flexDirection: 'row', alignItems: 'center', borderLeftWidth: 4, borderLeftColor: sec.color }}>
                 <Text style={{ fontSize: 38, marginRight: 14 }}>{sec.emoji}</Text>
                 <View style={{ flex: 1 }}>
@@ -57,6 +62,8 @@ export default function Inicio() {
           </View>
         ))}
       </View>
+
+      <LunaHoy />
 
       <Tarjeta>
         <Text style={s.label}>✨ DATO DEL DÍA · {planetaDelDia.nombre.toUpperCase()}</Text>

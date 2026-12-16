@@ -3,14 +3,15 @@
 App de regalo de Navidad hecha con Expo (SDK 57 + expo-router). Funciona en Android, iPhone/iPad y web.
 
 ## Qué trae
-- **Inicio**: saludo, cuenta regresiva y mensaje de Navidad.
+- **Inicio**: saludo, mensaje de Navidad, regalo con mensaje secreto (se abre el 25-12), fase de la Luna vista desde Chile y dato del día.
+- **Misión a Marte**: minijuego de esquivar asteroides con paradas por el sistema solar y récord.
 - **Planetas**: sistema solar animado; toca cada planeta para ver su ficha. Hay un planeta secreto ⭐.
 - **Mi peso**: peso en cada planeta y edad en "años" de cada planeta (se guarda en el teléfono).
 - **Quiz**: 10 preguntas al azar de 20, con medallas y récord.
 - **En vivo**: Estación Espacial en tiempo real (wheretheiss.at) y foto del día de la NASA (APOD).
 
 ## Personalizar
-Edita `constants/config.ts`: nombre, quién lo regala, mensaje y la clave de la NASA
+Edita `constants/config.ts`: nombre, quién lo regala, mensaje, mensaje secreto y su fecha y la clave de la NASA
 (`DEMO_KEY` funciona con límite; una gratis en https://api.nasa.gov).
 
 ## Comandos

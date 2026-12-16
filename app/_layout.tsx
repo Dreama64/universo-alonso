@@ -49,6 +49,7 @@ export default function RootLayout() {
       <WebFrame>
         <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.bg } }}>
           <Stack.Screen name="(tabs)" />
+          <Stack.Screen name="mision" options={{ animation: 'fade' }} />
         </Stack>
       </WebFrame>
     </SafeAreaProvider>
