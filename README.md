@@ -1,0 +1,24 @@
+# El Universo de Alonso 🪐
+
+App de regalo de Navidad hecha con Expo (SDK 57 + expo-router). Funciona en Android, iPhone/iPad y web.
+
+## Qué trae
+- **Inicio**: saludo, cuenta regresiva y mensaje de Navidad.
+- **Planetas**: sistema solar animado; toca cada planeta para ver su ficha. Hay un planeta secreto ⭐.
+- **Mi peso**: peso en cada planeta y edad en "años" de cada planeta (se guarda en el teléfono).
+- **Quiz**: 10 preguntas al azar de 20, con medallas y récord.
+- **En vivo**: Estación Espacial en tiempo real (wheretheiss.at) y foto del día de la NASA (APOD).
+
+## Personalizar
+Edita `constants/config.ts`: nombre, quién lo regala, mensaje y la clave de la NASA
+(`DEMO_KEY` funciona con límite; una gratis en https://api.nasa.gov).
+
+## Comandos
+```bash
+npm install
+npx expo start            # probar con Expo Go
+npx expo start --web      # probar en el navegador
+npx expo export -p web    # versión web estática en dist/ (Vercel, Netlify, GitHub Pages)
+npx expo prebuild -p android && npx expo run:android   # APK local (Android Studio)
+eas build -p android --profile preview                  # APK en la nube
+```
