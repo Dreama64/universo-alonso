@@ -6,6 +6,8 @@ App de regalo de Navidad hecha con Expo (SDK 57 + expo-router). Funciona en Andr
 - **Inicio**: saludo, mensaje de Navidad, regalo con mensaje secreto (se abre el 25-12), fase de la Luna vista desde Chile y dato del día.
 - **Misión a Marte**: minijuego de esquivar asteroides con paradas por el sistema solar y récord.
 - **Hangar**: diseña tu astronauta (traje, visor, insignia, antena, nombre) y tu nave (forma, alas, colores, fuego, nombre), con credencial de astronauta. La nave es la que vuela en la Misión a Marte.
+- **Estrellas**: comparador de tamaños, colores y temperaturas, ciclo de vida (como el Sol o gigante) y estrellas que se ven desde Chile.
+- **Laboratorio de mundos**: crea un planeta con deslizadores (tamaño, distancia, aire, agua, lunas, anillos) y ve su temperatura, gravedad y si podría tener vida.
 - **Planetas**: sistema solar animado; toca cada planeta para ver su ficha. Hay un planeta secreto ⭐.
 - **Mi peso**: peso en cada planeta y edad en "años" de cada planeta (se guarda en el teléfono).
 - **Quiz**: 10 preguntas al azar de 20, con medallas y récord.

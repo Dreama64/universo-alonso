@@ -4,6 +4,7 @@ import Svg, { Circle, Ellipse, G, Defs, RadialGradient, Stop, Text as SvgText } 
 import { Pantalla, Titulo, Tarjeta } from '../../components/UI';
 import { colors, NOMBRE } from '../../constants/config';
 import { PLANETAS, Planeta } from '../../constants/planetas';
+import { router } from 'expo-router';
 import { useSonido } from '../../context/Sonido';
 
 
@@ -150,6 +151,10 @@ export default function Planetas() {
           <Dato label="Temperatura" valor={sel.temperatura} />
         </View>
       </Tarjeta>
+
+      <Pressable onPress={() => { sonar('boton'); router.push('/laboratorio'); }} style={[s.boton, { backgroundColor: '#1E7A52', marginBottom: 14 }]}>
+        <Text style={s.botonTxt}>🧪 Crear mi propio planeta</Text>
+      </Pressable>
 
       <Text style={s.nota}>El dibujo no está a escala: si lo estuviera, Neptuno quedaría a varios metros de la pantalla. 😮</Text>
     </Pantalla>

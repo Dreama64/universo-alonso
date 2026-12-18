@@ -26,4 +26,9 @@ export const PREGUNTAS: Pregunta[] = [
   { pregunta: '¿Qué planeta está más lejos del Sol?', opciones: ['Urano', 'Plutón', 'Neptuno', 'Saturno'], correcta: 2, explicacion: 'Plutón está más lejos, pero ya no se considera planeta.' },
   { pregunta: 'Si pesas 40 kg en la Tierra, ¿dónde pesarías más?', opciones: ['Luna', 'Marte', 'Júpiter', 'Mercurio'], correcta: 2, explicacion: 'En Júpiter pesarías unos 100 kg por su enorme gravedad.' },
   { pregunta: '¿Cómo se llama el telescopio espacial lanzado en 2021 que ve en infrarrojo?', opciones: ['Hubble', 'James Webb', 'Galileo', 'Kepler'], correcta: 1, explicacion: 'El James Webb puede ver galaxias que se formaron hace más de 13 mil millones de años.' },
+  { pregunta: '¿De qué color son las estrellas más calientes?', opciones: ['Rojas', 'Amarillas', 'Azules', 'Naranjas'], correcta: 2, explicacion: 'Las azules pasan los 20.000 °C. Las rojas son las más "frías".' },
+  { pregunta: '¿Cuál es la estrella más brillante del cielo de noche?', opciones: ['Sirio', 'Betelgeuse', 'La Estrella Polar', 'Antares'], correcta: 0, explicacion: 'Sirio está a solo 8,6 años luz y brilla muchísimo.' },
+  { pregunta: '¿Qué le pasará al Sol cuando se le acabe el combustible?', opciones: ['Explotará como supernova', 'Se convertirá en gigante roja', 'Se volverá agujero negro', 'Nada'], correcta: 1, explicacion: 'Se hinchará como gigante roja y después quedará una enana blanca. Faltan unos 5.000 millones de años.' },
+  { pregunta: '¿Cómo se llama la explosión de una estrella gigante?', opciones: ['Big Bang', 'Eclipse', 'Supernova', 'Cometa'], correcta: 2, explicacion: 'Una supernova puede brillar más que una galaxia entera por unas semanas.' },
+  { pregunta: '¿Cuál es el sistema de estrellas más cercano al Sol?', opciones: ['Sirio', 'Alfa Centauri', 'Rigel', 'Orión'], correcta: 1, explicacion: 'Alfa Centauri está a unos 4,4 años luz y se ve muy bien desde Chile.' },
 ];

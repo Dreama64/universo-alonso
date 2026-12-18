@@ -55,6 +55,8 @@ export default function RootLayout() {
           <Stack.Screen name="(tabs)" />
           <Stack.Screen name="mision" options={{ animation: 'fade' }} />
           <Stack.Screen name="hangar" />
+          <Stack.Screen name="estrellas" />
+          <Stack.Screen name="laboratorio" />
         </Stack>
       </WebFrame>
       </HangarProvider>
