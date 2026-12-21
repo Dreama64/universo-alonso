@@ -324,6 +324,20 @@ export default function Mision() {
 
   const bombaRef = useRef<() => void>(() => {});
 
+  // En el navegador del celular: que el dedo no haga scroll, zoom ni "tirar para recargar"
+  useEffect(() => {
+    if (Platform.OS !== 'web' || typeof document === 'undefined') return;
+    const b = document.body, h = document.documentElement;
+    const antes = [b.style.overscrollBehavior, h.style.overscrollBehavior, b.style.touchAction, b.style.overflow];
+    b.style.overscrollBehavior = 'none'; h.style.overscrollBehavior = 'none'; b.style.touchAction = 'none'; b.style.overflow = 'hidden';
+    const frena = (e: TouchEvent) => { if (e.cancelable) e.preventDefault(); };
+    document.addEventListener('touchmove', frena, { passive: false });
+    return () => {
+      document.removeEventListener('touchmove', frena);
+      b.style.overscrollBehavior = antes[0]; h.style.overscrollBehavior = antes[1]; b.style.touchAction = antes[2]; b.style.overflow = antes[3];
+    };
+  }, []);
+
   // Teclado en el computador
   useEffect(() => {
     if (Platform.OS !== 'web' || typeof window === 'undefined') return;
@@ -379,10 +393,11 @@ export default function Mision() {
   return (
     <View style={{ flex: 1, backgroundColor: '#03040D' }}>
       <View
-        style={[StyleSheet.absoluteFill, { transform: [{ translateX: sacude }, { translateY: sacude }] }]}
+        style={[StyleSheet.absoluteFill, { transform: [{ translateX: sacude }, { translateY: sacude }] }, Platform.OS === 'web' ? ({ touchAction: 'none', userSelect: 'none', WebkitUserSelect: 'none', WebkitTouchCallout: 'none' } as any) : null]}
         onLayout={onLayout}
         onStartShouldSetResponder={() => true}
         onMoveShouldSetResponder={() => true}
+        onResponderTerminationRequest={() => false}
         onResponderGrant={agarrar}
         onResponderMove={mover}
       >
