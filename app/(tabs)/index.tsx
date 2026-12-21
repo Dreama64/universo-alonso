@@ -20,7 +20,7 @@ function diasParaNavidad() {
 }
 
 const SECCIONES: { titulo: string; desc: string; emoji: string; ruta: Href; color: string }[] = [
-  { titulo: 'Misión a Marte', desc: 'Juego: esquiva asteroides con tu cohete', emoji: '🚀', ruta: '/mision', color: '#FF7A45' },
+  { titulo: 'Misión a Marte', desc: 'Juego de naves: dispara, esquiva y vence jefes', emoji: '🚀', ruta: '/mision', color: '#FF7A45' },
   { titulo: 'Hangar', desc: 'Diseña tu astronauta y tu nave', emoji: '🛠️', ruta: '/hangar', color: '#B68CFF' },
   { titulo: 'Planetas en 3D', desc: 'Gíralos, acércate y míralos de cerca', emoji: '🪐', ruta: '/planetas3d', color: '#4DB8FF' },
   { titulo: 'Laboratorio de mundos', desc: 'Crea tu planeta: ¿tendrá vida?', emoji: '🧪', ruta: '/laboratorio', color: '#3DDC97' },
