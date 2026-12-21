@@ -152,6 +152,10 @@ export default function Planetas() {
         </View>
       </Tarjeta>
 
+      <Pressable onPress={() => { sonar('boton'); router.push('/planetas3d'); }} style={[s.boton, { backgroundColor: '#1F5F99', marginBottom: 10 }]}>
+        <Text style={s.botonTxt}>🪐 Verlo en 3D</Text>
+      </Pressable>
+
       <Pressable onPress={() => { sonar('boton'); router.push('/laboratorio'); }} style={[s.boton, { backgroundColor: '#1E7A52', marginBottom: 14 }]}>
         <Text style={s.botonTxt}>🧪 Crear mi propio planeta</Text>
       </Pressable>

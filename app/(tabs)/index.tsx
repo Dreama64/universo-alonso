@@ -22,6 +22,7 @@ function diasParaNavidad() {
 const SECCIONES: { titulo: string; desc: string; emoji: string; ruta: Href; color: string }[] = [
   { titulo: 'Misión a Marte', desc: 'Juego: esquiva asteroides con tu cohete', emoji: '🚀', ruta: '/mision', color: '#FF7A45' },
   { titulo: 'Hangar', desc: 'Diseña tu astronauta y tu nave', emoji: '🛠️', ruta: '/hangar', color: '#B68CFF' },
+  { titulo: 'Planetas en 3D', desc: 'Gíralos, acércate y míralos de cerca', emoji: '🪐', ruta: '/planetas3d', color: '#4DB8FF' },
   { titulo: 'Laboratorio de mundos', desc: 'Crea tu planeta: ¿tendrá vida?', emoji: '🧪', ruta: '/laboratorio', color: '#3DDC97' },
   { titulo: 'Estrellas', desc: 'Gigantes, supernovas y el cielo de Chile', emoji: '🌟', ruta: '/estrellas', color: '#FF6FD8' },
   { titulo: 'Sistema Solar', desc: 'Toca los planetas y descubre sus secretos', emoji: '🪐', ruta: '/planetas', color: '#7C5CFF' },
@@ -67,7 +68,7 @@ export default function Inicio() {
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', marginHorizontal: -6 }}>
         {SECCIONES.map((sec) => (
           <View key={sec.titulo} style={{ width: `${100 / columnas}%`, paddingHorizontal: 6 }}>
-            <Pressable onPress={() => { sonar('boton'); ['/mision', '/hangar', '/laboratorio', '/estrellas'].includes(sec.ruta as string) ? router.push(sec.ruta) : router.navigate(sec.ruta); }} style={({ pressed }) => [{ opacity: pressed ? 0.7 : 1 }]}>
+            <Pressable onPress={() => { sonar('boton'); ['/mision', '/hangar', '/laboratorio', '/estrellas', '/planetas3d'].includes(sec.ruta as string) ? router.push(sec.ruta) : router.navigate(sec.ruta); }} style={({ pressed }) => [{ opacity: pressed ? 0.7 : 1 }]}>
               <Tarjeta style={{ flexDirection: 'row', alignItems: 'center', borderLeftWidth: 4, borderLeftColor: sec.color }}>
                 <Text style={{ fontSize: 38, marginRight: 14 }}>{sec.emoji}</Text>
                 <View style={{ flex: 1 }}>

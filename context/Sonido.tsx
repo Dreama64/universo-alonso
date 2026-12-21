@@ -3,7 +3,7 @@ import { Platform, AppState } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createAudioPlayer, setAudioModeAsync, AudioPlayer } from 'expo-audio';
 
-// Todos los sonidos están en assets/sonidos y se generan con scripts/generar_sonidos.py
+// Todos los sonidos están en assets/sonidos y son grabaciones reales CC0 preparadas con scripts/preparar_sonidos.py
 const ARCHIVOS = {
   toque: require('../assets/sonidos/toque.wav'),
   boton: require('../assets/sonidos/boton.wav'),
@@ -16,6 +16,8 @@ const ARCHIVOS = {
   parada: require('../assets/sonidos/parada.wav'),
   sacudir: require('../assets/sonidos/sacudir.wav'),
   regalo: require('../assets/sonidos/regalo.wav'),
+  zoom: require('../assets/sonidos/zoom.wav'),
+  viaje: require('../assets/sonidos/viaje.wav'),
 };
 export type NombreSonido = keyof typeof ARCHIVOS;
 

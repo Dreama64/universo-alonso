@@ -14,7 +14,16 @@ App de regalo de Navidad hecha con Expo (SDK 57 + expo-router). Funciona en Andr
 - **En vivo**: Estación Espacial en tiempo real (wheretheiss.at) y foto del día de la NASA (APOD).
 
 ## Sonidos
-Todos los sonidos y la música están en `assets/sonidos` y se generan con `python3 scripts/generar_sonidos.py` (numpy + ffmpeg). Se prenden y apagan con los botones 🔊 y 🎵 del inicio y de la Misión a Marte.
+Los efectos y la música están en `assets/sonidos` (WAV y MP3, para que funcionen también en iPhone). Son grabaciones reales con licencia CC0 (dominio público), mezcladas con `python3 scripts/preparar_sonidos.py RUTA_A_LOS_ORIGINALES`. Se prenden y apagan con los botones 🔊 y 🎵.
+
+## Planetas en 3D
+La sección `app/planetas3d.tsx` muestra cada cuerpo del Sistema Solar con three.js dentro de un `iframe` (web) o un `WebView` (celular). El código del visor está en `visor3d/` y se empaqueta con `node scripts/construir_3d.mjs` (genera `constants/visor3dHtml.ts`).
+
+## Créditos
+- Sonidos de interfaz, ciencia ficción e impactos: Kenney (kenney.nl), CC0.
+- Música "Alien World": Tsorthan Grove (opengameart.org/content/alien-world), CC0.
+- Texturas de planetas, Sol y Luna: Solar System Scope (solarsystemscope.com/textures), CC BY 4.0, basadas en datos de la NASA.
+- Datos en vivo: NASA APOD y wheretheiss.at.
 
 ## Personalizar
 Edita `constants/config.ts`: nombre, quién lo regala, mensaje, mensaje secreto y su fecha y la clave de la NASA

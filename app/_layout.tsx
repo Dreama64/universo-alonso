@@ -57,6 +57,7 @@ export default function RootLayout() {
           <Stack.Screen name="hangar" />
           <Stack.Screen name="estrellas" />
           <Stack.Screen name="laboratorio" />
+          <Stack.Screen name="planetas3d" />
         </Stack>
       </WebFrame>
       </HangarProvider>
