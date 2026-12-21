@@ -35,6 +35,10 @@ type Estado = 'menu' | 'jugando' | 'fin';
 const EMOJI: Record<Tipo, string> = { dron: '👾', cazador: '🛸', tanque: '🛰️', roca: '☄️' };
 const ITEM_EMOJI = { arma: '🔫', escudo: '🛡️', vida: '❤️', bomba: '💣' };
 
+const NaveFija = React.memo(function NaveFija({ config, llama }: { config: any; llama: boolean }) {
+  return <Nave config={config} ancho={36} llama={llama ? 1 : 0} />;
+});
+
 const nuevo = () => ({
   x: 80, y: 200, ox: 80, oy: 200, dir: { x: 0, y: 0 },
   vidas: 3, escudo: 0, arma: 1, bombas: 1, invul: 0,
@@ -68,7 +72,7 @@ export default function Mision() {
 
   const crearEstrellas = () => {
     const { w, h } = tam.current;
-    g.current.estrellas = Array.from({ length: 50 }, () => ({ x: Math.random() * w, y: Math.random() * h, v: 40 + Math.random() * 160, t: Math.random() * 1.8 + 0.6 }));
+    g.current.estrellas = Array.from({ length: 28 }, () => ({ x: Math.random() * w, y: Math.random() * h, v: 40 + Math.random() * 160, t: Math.random() * 1.8 + 0.6 }));
   };
 
   const onLayout = (e: LayoutChangeEvent) => {
@@ -283,7 +287,7 @@ export default function Mision() {
       }
 
       acum += dt;
-      if (acum >= 1 / 40) { acum = 0; setFrame((f) => (f + 1) % 100000); }
+      if (acum >= 1 / 30) { acum = 0; setFrame((f) => (f + 1) % 100000); }
       raf.current = requestAnimationFrame(paso);
     };
 
@@ -366,7 +370,7 @@ export default function Mision() {
   const { w, h } = tam.current;
   const pts = Math.floor(s.pts);
   const lvl = NIVELES[s.nivel % NIVELES.length];
-  const llamita = 0.7 + Math.random() * 0.5;
+  const llamita = 1;
   const j = s.jefe;
   const aviso = s.aviso;
   const progreso = Math.max(0, Math.min(1, s.nivelT / DURACION_NIVEL));
@@ -383,47 +387,47 @@ export default function Mision() {
         onResponderMove={mover}
       >
         {s.estrellas.map((e, i) => (
-          <View key={i} pointerEvents="none" style={{ position: 'absolute', left: e.x, top: e.y, width: e.t * (estado === 'jugando' ? 4 : 1.2), height: e.t, backgroundColor: '#fff', opacity: 0.55, borderRadius: 2 }} />
+          <View key={i} pointerEvents="none" style={{ position: 'absolute', left: 0, top: 0, width: e.t * (estado === 'jugando' ? 4 : 1.2), height: e.t, backgroundColor: '#fff', opacity: 0.55, transform: [{ translateX: e.x }, { translateY: e.y }] }} />
         ))}
 
         {s.items.map((it, i) => (
-          <Text key={'i' + i} pointerEvents="none" style={{ position: 'absolute', left: it.x - 14, top: it.y - 16, fontSize: 26 }}>{ITEM_EMOJI[it.k]}</Text>
+          <Text key={'i' + i} pointerEvents="none" style={{ position: 'absolute', left: 0, top: 0, fontSize: 26, transform: [{ translateX: it.x - 14 }, { translateY: it.y - 16 }] }}>{ITEM_EMOJI[it.k]}</Text>
         ))}
 
         {s.enemigos.map((e) => (
-          <View key={e.id} pointerEvents="none" style={{ position: 'absolute', left: e.x - e.r, top: e.y - e.r, width: e.r * 2, height: e.r * 2, alignItems: 'center', justifyContent: 'center', transform: [{ rotate: e.tipo === 'roca' ? `${e.ang}deg` : '0deg' }] }}>
+          <View key={e.id} pointerEvents="none" style={{ position: 'absolute', left: 0, top: 0, width: e.r * 2, height: e.r * 2, alignItems: 'center', justifyContent: 'center', transform: [{ translateX: e.x - e.r }, { translateY: e.y - e.r }, { rotate: e.tipo === 'roca' ? `${e.ang}deg` : '0deg' }] }}>
             <Text style={{ fontSize: e.r * 1.7, lineHeight: e.r * 2 }}>{EMOJI[e.tipo]}</Text>
             {e.max > 3 && e.vida < e.max && <View style={{ position: 'absolute', top: -4, width: e.r * 1.6, height: 3, backgroundColor: 'rgba(255,255,255,0.2)' }}><View style={{ height: 3, width: `${(e.vida / e.max) * 100}%`, backgroundColor: colors.red }} /></View>}
           </View>
         ))}
 
         {j && (
-          <View pointerEvents="none" style={{ position: 'absolute', left: j.x - 65, top: j.y - 65, width: 130, height: 130, alignItems: 'center', justifyContent: 'center' }}>
+          <View pointerEvents="none" style={{ position: 'absolute', left: 0, top: 0, width: 130, height: 130, alignItems: 'center', justifyContent: 'center', transform: [{ translateX: j.x - 65 }, { translateY: j.y - 65 }] }}>
             <Text style={{ fontSize: 110, lineHeight: 130, opacity: j.ira && Math.floor(j.t * 8) % 2 ? 0.75 : 1 }}>{lvl.jefe}</Text>
           </View>
         )}
 
         {s.malas.map((b, i) => (
-          <View key={'m' + i} pointerEvents="none" style={{ position: 'absolute', left: b.x - b.r, top: b.y - b.r, width: b.r * 2, height: b.r * 2, borderRadius: b.r, backgroundColor: '#FF4D6D', borderWidth: 1.5, borderColor: '#FFD1DA' }} />
+          <View key={'m' + i} pointerEvents="none" style={{ position: 'absolute', left: 0, top: 0, width: b.r * 2, height: b.r * 2, borderRadius: b.r, backgroundColor: '#FF4D6D', borderWidth: 1.5, borderColor: '#FFD1DA', transform: [{ translateX: b.x - b.r }, { translateY: b.y - b.r }] }} />
         ))}
 
         {s.balas.map((b, i) => (
-          <View key={'b' + i} pointerEvents="none" style={{ position: 'absolute', left: b.x - 9, top: b.y - 2.5, width: 18, height: 5, borderRadius: 3, backgroundColor: '#7DF9FF' }} />
+          <View key={'b' + i} pointerEvents="none" style={{ position: 'absolute', left: 0, top: 0, width: 18, height: 5, borderRadius: 3, backgroundColor: '#7DF9FF', transform: [{ translateX: b.x - 9 }, { translateY: b.y - 2.5 }] }} />
         ))}
 
         {s.booms.filter((b) => b.t >= 0).map((b, i) => {
           const k = b.t / 0.45;
           const r = b.r * (0.4 + k * 1.1);
-          return <View key={'x' + i} pointerEvents="none" style={{ position: 'absolute', left: b.x - r, top: b.y - r, width: r * 2, height: r * 2, borderRadius: r, backgroundColor: k < 0.5 ? '#FFE28A' : '#FF8A3D', opacity: 1 - k }} />;
+          return <View key={'x' + i} pointerEvents="none" style={{ position: 'absolute', left: 0, top: 0, width: 40, height: 40, borderRadius: 20, backgroundColor: k < 0.5 ? '#FFE28A' : '#FF8A3D', opacity: 1 - k, transform: [{ translateX: b.x - 20 }, { translateY: b.y - 20 }, { scale: r / 20 }] }} />;
         })}
 
         {estado !== 'menu' && h > 0 && (
-          <View pointerEvents="none" style={{ position: 'absolute', left: s.x - 18, top: s.y - 26, width: 36, height: 52, opacity: s.invul > 0 && Math.floor(s.invul * 10) % 2 ? 0.3 : 1, transform: [{ rotate: '90deg' }] }}>
-            <Nave config={nave} ancho={36} llama={estado === 'jugando' ? llamita : 0} />
+          <View pointerEvents="none" style={{ position: 'absolute', left: 0, top: 0, width: 36, height: 52, opacity: s.invul > 0 && Math.floor(s.invul * 10) % 2 ? 0.3 : 1, transform: [{ translateX: s.x - 18 }, { translateY: s.y - 26 }, { rotate: '90deg' }] }}>
+            <NaveFija config={nave} llama={estado === 'jugando'} />
           </View>
         )}
         {estado === 'jugando' && s.escudo > 0 && (
-          <View pointerEvents="none" style={{ position: 'absolute', left: s.x - 30, top: s.y - 30, width: 60, height: 60, borderRadius: 30, borderWidth: 3, borderColor: '#7DF9FF', backgroundColor: 'rgba(125,249,255,0.15)', opacity: s.escudo < 2 && Math.floor(s.escudo * 6) % 2 ? 0.3 : 1 }} />
+          <View pointerEvents="none" style={{ position: 'absolute', left: 0, top: 0, transform: [{ translateX: s.x - 30 }, { translateY: s.y - 30 }], width: 60, height: 60, borderRadius: 30, borderWidth: 3, borderColor: '#7DF9FF', backgroundColor: 'rgba(125,249,255,0.15)', opacity: s.escudo < 2 && Math.floor(s.escudo * 6) % 2 ? 0.3 : 1 }} />
         )}
       </View>
 
