@@ -4,7 +4,7 @@ App de regalo de Navidad hecha con Expo (SDK 57 + expo-router). Funciona en Andr
 
 ## Qué trae
 - **Inicio**: saludo, mensaje de Navidad, regalo con mensaje secreto (se abre el 25-12), fase de la Luna vista desde Chile y dato del día.
-- **Misión a Marte**: juego de naves estilo matamarcianos (como R-Type): disparo automático, 4 tipos de enemigos, mejoras (arma, escudo, vida, bomba), un jefe por mundo y dificultad creciente.
+- **Misión a Marte**: juego de naves con vista desde arriba (estilo matamarcianos), dibujado en un canvas (`juego/juego.html`, se empaqueta con `node scripts/construir_juego.mjs`). Disparo automático, 5 tipos de enemigos, mejoras (arma, escudo, vida, bomba), combos, un jefe por mundo y dificultad creciente.
 - **Hangar**: diseña tu astronauta (traje, visor, insignia, antena, nombre) y tu nave (forma, alas, colores, fuego, nombre), con credencial de astronauta. La nave es la que vuela en la Misión a Marte.
 - **Estrellas**: comparador de tamaños, colores y temperaturas, ciclo de vida (como el Sol o gigante) y estrellas que se ven desde Chile.
 - **Laboratorio de mundos**: crea un planeta con deslizadores (tamaño, distancia, aire, agua, lunas, anillos) y ve su temperatura, gravedad y si podría tener vida.
